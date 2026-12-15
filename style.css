@@ -1,0 +1,138 @@
+@font-face {
+  font-family: Montserrat;
+  src: url("assets/montserrat-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  --gutter: 8.65%;
+  margin: 0;
+  color: white;
+  background: #f78252;
+  font-family: Montserrat, Arial, sans-serif;
+}
+
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 3px solid #202020; outline-offset: 5px; }
+nav a:hover { text-decoration: underline; text-underline-offset: .3em; }
+
+.site-header {
+  position: absolute;
+  z-index: 2;
+  inset: 0 0 auto;
+  padding: 2.3vw var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.brand { font-size: clamp(1.25rem, 1.73vw, 1.75rem); font-weight: 700; letter-spacing: -.045em; }
+nav { display: flex; align-items: center; gap: 3.45vw; font-size: clamp(1rem, 1.21vw, 1.25rem); }
+.button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  background: #2e2e2e;
+  border-radius: 100vmax;
+  font-weight: 600;
+  letter-spacing: -.035em;
+}
+.button:hover { background: #191919; }
+.header-button { padding: 1.42vw 2.03vw; font-size: clamp(1rem, 1.36vw, 1.35rem); }
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: max(100svh, 43rem);
+  display: flex;
+  align-items: center;
+  padding: 7rem var(--gutter);
+  background: linear-gradient(109deg, #f46a30, #f8b69e);
+}
+
+/* Two softly rounded background shapes visible in the reference. */
+.hero::before, .hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  background: rgb(255 255 255 / 4%);
+}
+.hero::before {
+  width: 43vw; height: 43vw;
+  top: -24vw; left: -5vw;
+  border-radius: 30%;
+  transform: rotate(-17deg);
+}
+.hero::after {
+  width: 45vw; height: 45vw;
+  bottom: -11vw; left: 57vw;
+  border-radius: 25%;
+  transform: rotate(35deg);
+}
+
+.hero-copy { width: 44vw; position: relative; z-index: 1; transform: translateY(-.65vw); }
+h1 {
+  margin: 0;
+  font-size: clamp(2.75rem, 4.52vw, 5.5rem);
+  line-height: 1.2;
+  letter-spacing: -.04em;
+}
+.hero-copy p {
+  max-width: 38.7vw;
+  margin: .6vw 0 1.95vw;
+  font-size: clamp(1rem, 1.51vw, 1.75rem);
+  line-height: 1.26;
+  letter-spacing: -.026em;
+}
+.hero-button { padding: 1.92vw 3.4vw; font-size: clamp(1.25rem, 1.96vw, 2rem); }
+
+/* The white layer forms the frame. The image has its own polygon so its
+   edges stay parallel to the frame as the illustration scales. */
+.hero-art {
+  width: 43.22vw;
+  aspect-ratio: 574 / 943;
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  background: white;
+  clip-path: polygon(81.9% 0, 100% 0, 100% 100%, 81.5% 100%, 0 50.35%);
+}
+.hero-art::before, .hero-art::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  width: 21%;
+  height: 21.6%;
+  background: #f56c38;
+}
+.hero-art::before { top: 0; clip-path: polygon(71% 0, 100% 0, 100% 100%, 0 41%); }
+.hero-art::after { bottom: 0; clip-path: polygon(100% 0, 100% 100%, 71% 100%, 0 58%); }
+.hero-art img {
+  display: block;
+  position: absolute;
+  width: 86.94%;
+  height: auto;
+  right: 0;
+  top: 13.04%;
+  clip-path: polygon(0 50%, 69.94% 0, 100% 21.43%, 100% 78.57%, 69.94% 100%);
+}
+
+@media (max-width: 760px) {
+  body { --gutter: 6%; }
+  .site-header { flex-wrap: wrap; padding-block: 1.25rem; row-gap: 1.25rem; }
+  nav { order: 1; width: 100%; gap: 0; justify-content: space-between; max-width: 28rem; }
+  .header-button { margin-left: auto; padding: .75rem 1.25rem; }
+  .hero { display: block; min-height: 100svh; padding: 9.5rem var(--gutter) 0; }
+  .hero-copy { width: 100%; transform: none; }
+  h1 { max-width: 14em; font-size: clamp(2.45rem, 7.8vw, 3.35rem); line-height: 1.1; }
+  .hero-copy p { max-width: 34em; margin: 1rem 0 1.5rem; font-size: 1.0625rem; line-height: 1.45; }
+  .hero-button { padding: 1.05rem 1.6rem; }
+  .hero-art { position: relative; top: auto; width: min(80vw, 25rem); margin: 1.5rem -6vw -12% auto; transform: none; }
+}
