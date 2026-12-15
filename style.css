@@ -18,7 +18,6 @@ body {
 
 a { color: inherit; text-decoration: none; }
 a:focus-visible { outline: 3px solid #202020; outline-offset: 5px; }
-nav a:hover { text-decoration: underline; text-underline-offset: .3em; }
 
 .site-header {
   position: absolute;
@@ -32,7 +31,7 @@ nav a:hover { text-decoration: underline; text-underline-offset: .3em; }
 }
 
 .brand { font-size: clamp(1.25rem, 1.73vw, 1.75rem); font-weight: 700; letter-spacing: -.045em; }
-nav { display: flex; align-items: center; gap: 3.45vw; font-size: clamp(1rem, 1.21vw, 1.25rem); }
+.menu { display: flex; align-items: center; gap: 3.45vw; font-size: clamp(1rem, 1.21vw, 1.25rem); }
 .button {
   display: inline-flex;
   justify-content: center;
@@ -42,7 +41,6 @@ nav { display: flex; align-items: center; gap: 3.45vw; font-size: clamp(1rem, 1.
   font-weight: 600;
   letter-spacing: -.035em;
 }
-.button:hover { background: #191919; }
 .header-button { padding: 1.42vw 2.03vw; font-size: clamp(1rem, 1.36vw, 1.35rem); }
 
 .hero {
@@ -127,7 +125,7 @@ h1 {
 @media (max-width: 760px) {
   body { --gutter: 6%; }
   .site-header { flex-wrap: wrap; padding-block: 1.25rem; row-gap: 1.25rem; }
-  nav { order: 1; width: 100%; gap: 0; justify-content: space-between; max-width: 28rem; }
+  .menu { order: 1; width: 100%; gap: 0; justify-content: space-between; max-width: 28rem; }
   .header-button { margin-left: auto; padding: .75rem 1.25rem; }
   .hero { display: block; min-height: 100svh; padding: 9.5rem var(--gutter) 0; }
   .hero-copy { width: 100%; transform: none; }

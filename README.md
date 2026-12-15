@@ -12,4 +12,4 @@ In `style.css`, `.hero-art` uses `clip-path: polygon(...)` to create the white a
 
 Open `index.html` in a browser. The image and Montserrat font are bundled with the project. The font license is in `assets/Montserrat-OFL.txt`.
 
-The shopping buttons open an Amazon India product search. This page is a visual coursework exercise.
+The menu and purchase labels are static elements styled to match the reference.
